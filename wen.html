@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores para WEN 🌻</title>
+  <style>
+    body {
+      background: #fff8e1;
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 40px;
+      color: #fbc02d;
+    }
+    .flower {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall 6s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌻 Para mi WEN, mi todo. Te amo Feliz día de las flores amarillas 🌻</h1>
+  <script>
+    const flowers = ["🌻","💛","🌻","💛"];
+    function createFlower() {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * window.innerWidth + "px";
+      flower.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 6000);
+    }
+    setInterval(createFlower, 500);
+  </script>
+</body>
+</html>
